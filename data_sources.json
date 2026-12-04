@@ -1,0 +1,169 @@
+[
+  {
+    "id": "D1",
+    "disease": "heart",
+    "name": "Heart Disease Dataset (Comprehensive)",
+    "source": "Kaggle",
+    "url": "https://www.kaggle.com/datasets/sid321axn/heart-statlog-cleveland-hungary-final",
+    "license": "CC0: Public Domain",
+    "target_candidates": ["target", "HeartDisease", "heart_disease", "num"],
+    "file": "D1.csv"
+  },
+  {
+    "id": "D2",
+    "disease": "heart",
+    "name": "Heart Disease UCI",
+    "source": "UCI Machine Learning Repository",
+    "url": "https://archive.ics.uci.edu/dataset/45/heart+disease",
+    "uci_id": 45,
+    "target_candidates": ["num"],
+    "file": "D2.csv"
+  },
+  {
+    "id": "D3",
+    "disease": "heart",
+    "name": "Heart Disease Dataset",
+    "source": "Kaggle",
+    "url": "https://www.kaggle.com/datasets/johnsmith88/heart-disease-dataset",
+    "license": "Unknown; check source terms",
+    "target_candidates": ["target", "HeartDisease", "heart_disease"],
+    "file": "D3.csv"
+  },
+  {
+    "id": "D4",
+    "disease": "heart",
+    "name": "Heart Failure Prediction",
+    "source": "Kaggle (article reference [29])",
+    "url": "https://www.kaggle.com/datasets/andrewmvd/heart-failure-clinical-data",
+    "license": "Unknown; check source terms",
+    "target_candidates": ["DEATH_EVENT"],
+    "file": "D4.csv"
+  },
+  {
+    "id": "D5",
+    "disease": "liver",
+    "name": "Liver Disorders",
+    "source": "UCI Machine Learning Repository",
+    "url": "https://archive.ics.uci.edu/dataset/60/liver+disorders",
+    "uci_id": 60,
+    "target_candidates": ["selector"],
+    "file": "D5.csv"
+  },
+  {
+    "id": "D6",
+    "disease": "liver",
+    "name": "Indian Liver Patient Dataset",
+    "source": "UCI Machine Learning Repository",
+    "url": "https://archive.ics.uci.edu/dataset/225/ilpd+indian+liver+patient+dataset",
+    "uci_id": 225,
+    "target_candidates": ["Selector"],
+    "file": "D6.csv"
+  },
+  {
+    "id": "D7",
+    "disease": "liver",
+    "name": "COVID-19 Effect on Liver Cancer Prediction",
+    "source": "Kaggle (article reference [32])",
+    "url": "https://www.kaggle.com/datasets/fedesoriano/covid19-effect-on-liver-cancer-prediction-dataset",
+    "license": "Data files © Original Authors",
+    "target_candidates": ["Diagnosis", "target", "class"],
+    "file": "D7.csv",
+    "note": "La cible porte sur le contexte COVID/cancer du foie, pas nécessairement un diagnostic général de maladie hépatique."
+  },
+  {
+    "id": "D8",
+    "disease": "diabetes",
+    "name": "Early Stage Diabetes Risk Prediction",
+    "source": "UCI Machine Learning Repository",
+    "url": "https://archive.ics.uci.edu/dataset/529/early+stage+diabetes+risk+prediction+dataset",
+    "uci_id": 529,
+    "target_candidates": ["class"],
+    "file": "D8.csv"
+  },
+  {
+    "id": "D9",
+    "disease": "diabetes",
+    "name": "Diabetes Prediction with KNN",
+    "source": "Kaggle (article reference [34])",
+    "url": "https://www.kaggle.com/datasets/abdallamahgoub/diabetes",
+    "license": "Unknown; check source terms",
+    "target_candidates": ["Outcome", "outcome", "class"],
+    "file": "D9.csv"
+  },
+  {
+    "id": "D10",
+    "disease": "diabetes",
+    "name": "Diabetes Dataset 2019",
+    "source": "Kaggle",
+    "url": "https://www.kaggle.com/datasets/tigganeha4/diabetes-dataset-2019",
+    "license": "Unknown; check source terms",
+    "target_candidates": ["diabetes", "Outcome", "outcome", "class"],
+    "file": "D10.csv"
+  },
+  {
+    "id": "D11",
+    "disease": "diabetes",
+    "name": "Diabetic Retinopathy Debrecen",
+    "source": "UCI Machine Learning Repository",
+    "url": "https://archive.ics.uci.edu/dataset/329/diabetic+retinopathy+debrecen",
+    "uci_id": 329,
+    "target_candidates": ["Class", "class"],
+    "file": "D11.csv",
+    "note": "Données de rétinopathie diabétique ; ce n’est pas un diagnostic général de diabète."
+  },
+  {
+    "id": "D12",
+    "disease": "kidney",
+    "name": "Chronic Kidney Disease",
+    "source": "Kaggle (article); UCI mirror used for local training",
+    "url": "https://www.kaggle.com/datasets/mansoordaku/ckdisease",
+    "license": "Unknown; check source terms",
+    "local_source": "https://archive.ics.uci.edu/dataset/336/chronic+kidney+disease",
+    "uci_id": 336,
+    "target_candidates": ["class", "classification"],
+    "file": "D12.csv"
+  },
+  {
+    "id": "D13",
+    "disease": "kidney",
+    "name": "Chronic Kidney Disease",
+    "source": "Kaggle",
+    "url": "https://www.kaggle.com/datasets/abhia1999/chronic-kidney-disease",
+    "license": "Unknown; check source terms",
+    "target_candidates": ["classification", "class"],
+    "file": "D13.csv"
+  },
+  {
+    "id": "D14",
+    "disease": "kidney",
+    "name": "Kidney Stone Dataset",
+    "source": "Kaggle",
+    "url": "https://www.kaggle.com/datasets/harshghadiya/kidneystone",
+    "license": "Unknown; check source terms",
+    "target_candidates": ["target", "class", "stone"],
+    "file": "D14.csv"
+  },
+  {
+    "id": "D15",
+    "disease": "skin",
+    "name": "Skin Cancer MNIST: HAM10000",
+    "source": "Kaggle",
+    "url": "https://www.kaggle.com/datasets/kmader/skin-cancer-mnist-ham10000",
+    "license": "CC BY-NC-SA 4.0",
+    "size_bytes": 5582914511,
+    "input_type": "images",
+    "target_candidates": ["dx"],
+    "file": "HAM10000_metadata.csv"
+  },
+  {
+    "id": "D16",
+    "disease": "skin",
+    "name": "Dermatology",
+    "source": "UCI Machine Learning Repository",
+    "url": "https://archive.ics.uci.edu/dataset/33/dermatology",
+    "uci_id": 33,
+    "note": "Classifies six dermatoses; it is not a skin-cancer dataset.",
+    "target_candidates": ["class"],
+    "file": "D16.csv"
+  }
+]

@@ -176,7 +176,8 @@ function makeField(field, index) {
     input.min = String(field.min);
     input.max = String(field.max);
     input.step = String(field.step);
-    input.value = String(field.default);
+    const decimalPlaces = field.step === 1 ? 0 : String(field.step).split(".")[1]?.length ?? 1;
+    input.value = Number(field.default).toFixed(decimalPlaces);
     input.required = true;
     input.inputMode = "decimal";
   }

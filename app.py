@@ -5,6 +5,7 @@ import json
 from functools import partial
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from decimal import Decimal, ROUND_HALF_UP
 from typing import Any
 from urllib.parse import urlparse
 
@@ -58,14 +59,20 @@ def describe_model(disease: str, bundle: dict[str, Any]) -> dict[str, Any]:
             bounds = numeric_bounds.get(name)
             if not bounds:
                 raise ValueError(f"Il manque les limites du champ numérique {name!r} dans {disease}.")
+            lower = Decimal(str(bounds[0]))
+            upper = Decimal(str(bounds[1]))
+            raw_default = Decimal(str(numeric_defaults.get(name, bounds[0])))
+            step = Decimal("1") if lower == lower.to_integral_value() and upper == upper.to_integral_value() else Decimal("0.1")
+            step_count = ((raw_default - lower) / step).to_integral_value(rounding=ROUND_HALF_UP)
+            default = min(max(lower + step_count * step, lower), upper)
             features.append(
                 {
                     "name": name,
                     "type": "number",
                     "min": bounds[0],
                     "max": bounds[1],
-                    "default": numeric_defaults.get(name, bounds[0]),
-                    "step": 1 if float(bounds[0]).is_integer() and float(bounds[1]).is_integer() else 0.1,
+                    "default": float(default),
+                    "step": int(step) if step == step.to_integral_value() else float(step),
                 }
             )
 

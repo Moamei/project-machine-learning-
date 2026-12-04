@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import threading
 import unittest
+from decimal import Decimal
 from functools import partial
 from http.server import ThreadingHTTPServer
 from urllib.error import HTTPError
@@ -70,6 +71,19 @@ class PredictionWebApiTests(unittest.TestCase):
                 self.assertTrue(result["class_label"])
                 self.assertGreaterEqual(result["positive_score"], 0)
                 self.assertLessEqual(result["positive_score"], 1)
+
+    def test_numeric_defaults_are_valid_for_html_input_steps(self) -> None:
+        for disease, bundle in self.models.items():
+            with self.subTest(disease=disease):
+                for field in describe_model(disease, bundle)["features"]:
+                    if field["type"] != "number":
+                        continue
+                    value = Decimal(str(field["default"]))
+                    minimum = Decimal(str(field["min"]))
+                    step = Decimal(str(field["step"]))
+                    self.assertGreaterEqual(value, minimum)
+                    self.assertLessEqual(value, Decimal(str(field["max"])))
+                    self.assertEqual((value - minimum) % step, Decimal("0"))
 
     def test_http_prediction_endpoint(self) -> None:
         status, result = self.request_json(
